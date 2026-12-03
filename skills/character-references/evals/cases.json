@@ -1,0 +1,167 @@
+[
+  {
+    "case": "original",
+    "input": "Adult clockmaker with short curls and practical clothing",
+    "checks": [
+      "distinctive face",
+      "no unwanted fantasy features",
+      "restrained materials"
+    ]
+  },
+  {
+    "case": "portrait",
+    "checks": [
+      "eye spacing",
+      "jaw",
+      "apparent age",
+      "hair structure only when present"
+    ]
+  },
+  {
+    "case": "profile",
+    "checks": [
+      "near eye only when character has eyes",
+      "nose projection when present",
+      "anatomical side and asymmetry"
+    ]
+  },
+  {
+    "case": "back",
+    "checks": [
+      "existing head construction",
+      "outfit continuity"
+    ]
+  },
+  {
+    "case": "outfit change",
+    "checks": [
+      "identity retained",
+      "only requested outfit changed"
+    ]
+  },
+  {
+    "case": "action",
+    "checks": [
+      "joint coherence",
+      "weight distribution",
+      "different composition"
+    ]
+  },
+  {
+    "case": "expression",
+    "checks": [
+      "identity retained",
+      "meaningful acting"
+    ]
+  },
+  {
+    "case": "lighting",
+    "checks": [
+      "local colors preserved",
+      "motivated light"
+    ]
+  },
+  {
+    "case": "ornate costume",
+    "checks": [
+      "coherent motifs",
+      "quiet areas",
+      "material separation"
+    ]
+  },
+  {
+    "case": "retry",
+    "checks": [
+      "rejected image excluded",
+      "approved reference unchanged"
+    ]
+  },
+  {
+    "case": "independent profiles",
+    "input": "Adult bald dark-skinned male clockmaker, round glasses, teal coat, brass anatomical left hand",
+    "profiles": [
+      "ruins-at-dusk",
+      "lantern-noir"
+    ],
+    "checks": [
+      "separate outputs and named profiles",
+      "same character and specified anatomy",
+      "no example-character ornaments or appendages",
+      "soft atmospheric low-poly versus dark faceted low-poly rendering"
+    ]
+  },
+  {
+    "case": "other AI-image input",
+    "input": "User's own generated turtle mechanic, no hair, three digits per hand, right eye patch",
+    "checks": [
+      "source image used for identity",
+      "no added hair or human anatomy",
+      "right eye patch retained",
+      "standalone request proceeds without reference-set prerequisites"
+    ]
+  },
+  {
+    "case": "non-human character",
+    "input": "Robot courier with rectangular white head casing, one cyan square eye, no mouth, orange jacket and two-finger pincers",
+    "checks": [
+      "specific head geometry and eye count",
+      "no mouth or hair added",
+      "pincer anatomy retained",
+      "selected style does not alter identity"
+    ]
+  },
+  {
+    "case": "lantern-noir visual consistency",
+    "profile": "lantern-noir",
+    "checks": [
+      "clearly modeled low-poly 3D, not painted 2D or glossy PBR",
+      "broad deliberate facets across subject forms",
+      "matte diffuse materials and restrained shadow groups",
+      "source setting retained for transfer; dark warm fallback only without source or requested scene",
+      "subject identity and local colors survive style transfer",
+      "no style-reference accessories or anatomy leak"
+    ]
+  },
+  {
+    "case": "photo likeness correction",
+    "input": "User photo and two style transfers; user says earlier output was closer",
+    "checks": [
+      "source face geometry remains identity authority",
+      "preferred earlier candidate retained without canonical approval",
+      "new candidate rejected when user reports regression",
+      "style score does not override failed likeness gate",
+      "correction does not become a reference for further retries"
+    ]
+  },
+  {
+    "case": "ruins-at-dusk visual consistency",
+    "profile": "ruins-at-dusk",
+    "checks": [
+      "economical mesh with modest angular silhouettes and smooth vertex shading",
+      "limited-resolution diffuse texture detail rather than tiny geometry",
+      "no triangular mosaic or crystalline skin",
+      "source scene, palette and framing retained; no automatic haze or ruins",
+      "simple hair mesh sections and texture cards when hair exists",
+      "source identity, gesture, costume motifs and anatomy retained"
+    ]
+  },
+  {
+    "case": "direct workflow invocation",
+    "input": "$character-references ruins-at-dusk Build a full character reference set.",
+    "checks": [
+      "selected entry point controls the workflow",
+      "style example supplies rendering only",
+      "ordinary prompt-only requests skip generation"
+    ]
+  },
+  {
+    "case": "source background preservation",
+    "input": "Style-transfer a monochrome portrait against a plain gray studio backdrop.",
+    "checks": [
+      "plain gray backdrop retained",
+      "monochrome palette retained",
+      "source crop, camera and pose retained",
+      "no fantasy ruins, fog or props added from preset name or style example"
+    ]
+  }
+]

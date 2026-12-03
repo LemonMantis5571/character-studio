@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "character-studio",
+  "version": "7.0.0",
+  "description": "Character images, scene-preserving style transfers and consistent reference sets. Two PS2-informed presets with portable prompts and bundled rendering examples.",
+  "author": {
+    "name": "Character Studio contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "character-design",
+    "image-generation",
+    "style-transfer",
+    "ps2",
+    "game-art",
+    "reference-sheets",
+    "portable-prompts"
+  ],
+  "homepage": "https://github.com/LemonMantis5571/character-studio#readme",
+  "repository": "https://github.com/LemonMantis5571/character-studio"
+}

@@ -1,0 +1,24 @@
+# Character Render 7.0
+
+Copy this entire folder into your agent's supported skills directory. It is self-contained, including its scripts, templates, reviews and two Limona rendering examples. Invoke `character-render` from the host's skill picker, or use `$character-render` in an ordinary request. Slash presentation depends on the host; the actual entry point is this folder's `SKILL.md`.
+
+Create the requested individual image, style transfer or scene directly. Do not start a character reference pipeline. Invocation examples:
+
+```text
+/character-render ruins-at-dusk Apply this style to my attached image.
+$character-render lantern-noir prompt only: a portrait of my character.
+```
+
+The style is optional; without one, preserve the source rendering or follow the user's specified art direction. Use the supplied picture as both identity and scene authority for a style transfer. A new composition, background or action must come from the user's scene request. Keep an existing character project unchanged when rendering a standalone image from its references.
+
+
+Both `ruins-at-dusk` and `lantern-noir` are rendering choices. Resolve their bundled `example_image` and hash from `references/style-profiles.json`, and attach the matching Limona example after the user's identity image. Never transfer Limona's face, anatomy, costume, pose or environment to another subject. Test images never replace these examples automatically.
+
+Use the user's supplied image or description; ask for one only if neither is available. Any character can be the subject. Python is optional. Load `references/identity.md` and `references/rendering.md` for design, `references/review.md` for inspection, and `references/adapters.md` for unfamiliar generator controls. For a portable prompt or another provider, read `references/portability.md`. A prompt-only request produces a prompt and attachment roles without generating an image.
+
+For a supplied-image style transfer, preserve its background, objects, layout, camera, framing, gesture, lighting direction and palette unless the user explicitly changes them. Preserve monochrome sources as monochrome. Change the rendering of the whole existing scene; do not replace it with a preset backdrop, fog or ruins. A plain source backdrop stays plain. Read the named profile as a rendering treatment, not a scene brief. Technical reference sheets and explicitly requested new scenes follow their own scene requirements.
+
+
+Python is optional. The stdlib utility `scripts/studio.py` prepares manifests, prompts and portable exports; Pillow is needed only for sheet assembly. For this workflow use `init WORKSPACE IDENTITY.json --source IMAGE --mode standalone`. Preserve a supplied scene with `preserve_source_scene: true`; keep it false or omitted for a new scene or neutral technical view. Pass the bundled example explicitly through `--style-reference IMAGE` when compiling/exporting. See `references/portability.md` for handoffs.
+
+The generator must be called separately. Exact likeness and cross-provider consistency remain visual checks; software validation cannot establish them. Runtime/manifest schema is 6.0; skill release is 7.0.

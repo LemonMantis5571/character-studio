@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"linework":{"type":"string"},"shadows":{"type":"string"},"hair":{"type":"string"},"skin":{"type":"string"},"materials":{"type":"string"},"palette":{"type":"string"},"detail_density":{"type":"string"}}}

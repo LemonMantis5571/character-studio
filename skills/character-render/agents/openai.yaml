@@ -1,0 +1,4 @@
+interface:
+  display_name: "Character Render"
+  short_description: "Individual images and scene-preserving style transfers"
+  default_prompt: "Use $character-render to apply a selected style to my attached image."

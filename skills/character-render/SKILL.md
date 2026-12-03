@@ -1,0 +1,50 @@
+---
+name: character-render
+description: Generate individual character images, style transfers or portable prompts from user images or descriptions, preserving supplied scenes by default. Supports Ruins at dusk and Lantern noir.
+---
+# Character Render v7.0
+
+## Purpose and invocation
+Create the requested individual image, style transfer or scene directly. Do not start a character reference pipeline. Invocation examples:
+
+```text
+/character-render ruins-at-dusk Apply this style to my attached image.
+$character-render lantern-noir prompt only: a portrait of my character.
+```
+
+The style is optional; without one, preserve the source rendering or follow the user's specified art direction. Use the supplied picture as both identity and scene authority for a style transfer. A new composition, background or action must come from the user's scene request. Keep an existing character project unchanged when rendering a standalone image from its references.
+
+## Source and scene handling
+Use the user's supplied image or description; ask for one only if neither is available. Any character can be the subject. Python is optional. Load `references/identity.md` and `references/rendering.md` for design, `references/review.md` for inspection, and `references/adapters.md` for unfamiliar generator controls. For a portable prompt or another provider, read `references/portability.md`. A prompt-only request produces a prompt and attachment roles without generating an image.
+
+For a supplied-image style transfer, preserve its background, objects, layout, camera, framing, gesture, lighting direction and palette unless the user explicitly changes them. Preserve monochrome sources as monochrome. Change the rendering of the whole existing scene; do not replace it with a preset backdrop, fog or ruins. A plain source backdrop stays plain. Read the named profile as a rendering treatment, not a scene brief. Technical reference sheets and explicitly requested new scenes follow their own scene requirements.
+
+## Selectable rendering styles
+- For a named style, load only its entry from `references/style-profiles.json`. Available profiles are `ruins-at-dusk`, a textured PS2-style low-poly 3D preset with smooth vertex shading and distant grey-green haze, and `lantern-noir`, a dark faceted low-poly 3D style. These are independent options for any character, not mandatory defaults.
+- Keep character identity, costume and proportions separate from rendering. A selected profile overrides the reference image's rendering and the identity record's default style for that image only. Keep reference roles explicit and record the selected profile in output metadata.
+- When a matching style example is supplied, attach it for rendering only after the relevant canonical identity references. If the user rejects its rendering or revises the style direction, stop reusing it as the style anchor. Do not attach the other profile's example unless a blend was explicitly requested. Label the role in the prompt; the style example's character design never overrides the target character. With the local CLI, pass it using `--style-reference IMAGE`; it remains separate from canonical identity and approval state.
+- Each profile includes `example_image`, relative to this skill's root, `example_sha256`, `example_subject` and `example_role`. Both bundled examples depict Limona, the red-haired mantis. Resolve the exact profile path, verify its hash, inspect and attach it as rendering-only when image inputs are supported and no newer user-selected example overrides it. Attach the user's identity image(s) first and the chosen Limona style example last. With the CLI, explicitly pass the resolved bundled image to `--style-reference`; `compile` does not auto-attach it. For text-only tools, use the profile text and report that the visual example could not be attached.
+- Test portraits and previous outputs of other subjects are evaluation artifacts, not automatic preset examples. Do not replace a bundled example just because a test result is preferred; replacing the designated reference requires the user's explicit choice. New chats must use the profile's current path instead of a remembered or cached test portrait.
+- Ruins at dusk retains smooth face shading and painted hair detail. Do not add cheek patches or extra flat facets as a quality upgrade. Lantern noir retains pronounced faceted forms. Limona's face, red hair, green eyes, anatomy, costume, pose and crop never become defaults for other subjects.
+- A style example is optional. Every profile must work from its text definition and the user's own character. Apply hair, skin, clothing or other material treatment only to features that character actually has. Preserve non-human anatomy and explicitly absent features.
+- If the user likes multiple styles, retain them as separate choices. Blend only when the user asks for a blend. When individual passes are requested, compile and generate each profile separately; do not use one pass as the next pass's identity source.
+- The prompt compiler accepts `style_profile` in the scene JSON, for example `{"style_profile":"ruins-at-dusk","description":"Portrait with a curious expression"}`. Omit it to preserve the existing source style. Profile selection does not revise or approve canonical identity.
+
+
+## Candidate and identity rules
+1. Generate at most one candidate image per user turn unless explicitly authorized otherwise. No automatic retries in the same turn.
+2. Keep confirmed identity, inferred design and unknown details separate. Explicit user specifications outrank inference. Do not silently resolve material conflicts between approved references.
+3. Compile a focused prompt from the canonical identity plus task-specific delta. Do not send the entire skill or evaluation rubric to the image model. Use only necessary approved images, with roles stated explicitly.
+4. Inspect the actual result if accessible. Report style fidelity and identity fidelity separately; recognizable hair or costume cannot compensate for changed facial geometry. For a correction, compare the source, the best previous candidate and the new result before claiming improvement. The user's likeness judgment determines which candidate is preferred. An independent reviewer is preferred if supported; otherwise do a separate self-review and label it accordingly.
+5. After each reference candidate, show a short checklist and stop unless the user explicitly requested a batch or another approval cadence. `approved`, `next`, and `continue` approve an ordinary candidate and advance. If a critical defect is known, disclose it and require explicit acceptance of that defect before advancing. Record that acceptance in the user's own words; do not require a magic English phrase. `retry` rejects only the current candidate and uses the original plus approved sources, not the rejected image. A supplied image selected by the user as the input anchor needs no redundant approval as a newly generated candidate.
+6. Never promote an image without user approval. Never claim unavailable seeds, attachments, files, exact geometry, or tool capabilities. Do not save personal reference imagery to a persistent account without explicit consent.
+7. Keep identity fixed across scenes; vary composition, lighting and gesture. Clothing changes requested for a scene do not mutate canonical clothing unless the user explicitly requests an identity revision.
+8. Preserve design density and proportions across iterations. Separate missing information from rendering choices; do not add ornaments, costume layers, hair volume, or exaggerated anatomy as a quality upgrade. When the user reports drift, return to the original design anchor with only the relevant approved references. Correct the disputed image before advancing the reference pipeline.
+
+
+For a standalone workspace, use `init WORKSPACE IDENTITY.json --source IMAGE --mode standalone`. Without Python, keep a short identity/style/scene record in the conversation and generate the requested image directly. Reference-pipeline advancement rules apply only if the user has an existing reference project; a standalone candidate has no pipeline to advance.
+
+## Optional utilities and review
+`scripts/studio.py compile` prepares a prompt; the host must call the image generator and attach the files. `export` creates a portable prompt and attachment folder; `--style-reference IMAGE` appends the rendering example. `--text-only` omits all images. Verify source hashes and record actual prompt, attachment roles/order, provider settings and output. Leave unavailable model/seed values unknown. The manifest schema remains version 6.0.
+
+For supplied-image transfers, set `preserve_source_scene: true` in the scene JSON and keep the original source among identity attachments. Use false or omit it for new scenes and neutral technical references. The style image never supplies the environment. Keep rendering fidelity, likeness and background fidelity as separate review findings. Use `evals/visual-review-rubric.md` for visual consistency claims; software checks do not prove visual consistency or cross-provider replication.

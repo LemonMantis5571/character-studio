@@ -1,0 +1,11 @@
+# Technical reference workflow
+All reference images: neutral diffuse light, plain light background, consistent local colors and source art style. No scene effects. Preserve apparent age and proportions. Treat angles as targets, not verified 3D geometry.
+
+1. Face: head to upper chest, yaw about 15–25 degrees, pitch/roll neutral, both eyes visible unless canonical hair occludes one. Keep essential silhouette in frame. Relaxed expression. Check eye geometry, spacing, jaw, nose/mouth, bangs and age.
+2. Front body: neutral straight front, near-orthographic, full silhouette including footwear, balanced stance, relaxed A-pose, hands visible. Check head/body ratio, neck, torso, shoulders, hip, limb lengths and outfit. Infer unseen lower body only with disclosure and approval.
+3. Body: FRONT, LEFT PROFILE, BACK, RIGHT PROFILE, yaw 0/-90/180/+90 (left/right refer to visible anatomical side). Constant scale, pitch and roll, shared ground and shoulder/hip/knee heights. True profiles, near eye only when visible. Preserve asymmetry, no mirrored accessories. Quick: four equal columns, no overlap. Production: front may reuse approved front; generate remaining views individually. Check alignment, costume continuity, true angles and rear design.
+4. Head: FRONT, 3/4 LEFT, 3/4 RIGHT, LEFT PROFILE, RIGHT PROFILE, BACK; yaw 0/-45/+45/-90/+90/180, constant scale, pitch and roll. Both eyes in 3/4 unless canonical occlusion; near eye only in profiles; no eyes in back. Match skull volume, ears, hairline, hair construction, markings and age. Quick: 3x2. Production: individual approved views. Label after assembly if possible.
+5. Optional: one detail per generation; expression atlas (neutral, joy, anger, sadness, surprise, character-specific), pose atlas, hair construction, garment layers, hand/footwear, accessories, flat local color chart. Ask which are necessary; do not force them.
+6. Finalize approved identity, style, unresolved uncertainties and manifest. Stop until user requests scenes.
+
+After every candidate, briefly report visible issues and step checklist, then wait. If a sheet fails, offer production mode or targeted retry, never silently approve. Exact landmark alignment cannot be guaranteed by a generative model; deterministic assembly only controls layout and labels.

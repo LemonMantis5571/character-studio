@@ -1,0 +1,29 @@
+name: Visual feedback
+description: Report a rendering, likeness, background or reference-selection problem.
+body:
+  - type: dropdown
+    id: command
+    attributes:
+      label: Command
+      options: [character-render, character-references]
+    validations:
+      required: true
+  - type: dropdown
+    id: preset
+    attributes:
+      label: Preset
+      options: [ruins-at-dusk, lantern-noir, source rendering]
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual result
+      description: Describe the visible difference. Say whether the source background and palette should have stayed the same.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Prompt, attachment roles and images
+      description: Share only images and settings you can make public. Never include credentials or private chat exports.

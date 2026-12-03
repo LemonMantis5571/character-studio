@@ -1,0 +1,16 @@
+# Artist-driven anime rendering
+Preserve the source's rendering language when available unless the user asks for a style change. A selected named profile or explicit medium overrides that source rendering for the requested image. For original creations without a specified style, default to deliberate 2D Japanese anime illustration. The target is drawing quality, not maximum detail or a fixed gothic aesthetic. All feature-specific advice is conditional on the character having that feature; preserve robots, creatures, bald heads, missing limbs and unusual digit counts as specified.
+- Before finish: choose the focal area, large silhouette, shadow arrangement and quiet areas. Keep a new design rough until these decisions are readable. For a rendering correction, retain established design and fix the named visual issue without restarting unrelated design choices.
+- Detail allocation: use dense and quiet passages deliberately. Ornate designs can stay ornate; lower the contrast or internal mark density of supporting areas instead of deleting signature motifs. Smooth shading, symmetry and polish can be intentional. Added grain, scratches or random asymmetry do not establish drawing quality.
+- Shape hierarchy: large readable silhouettes, coherent secondary forms, tertiary details at focal areas only. Check thumbnail readability.
+- Linework: confident variable width, local chromatic darks, meaningful lines, controlled hard/soft/lost edges. No fake sketch filter.
+- Face: character-specific geometry, economical nose/mouth, expressive lids and gaze, one or two intentional iris reflections, matte skin with grouped shadows. Avoid doll faces and default seductive expression.
+- Hair: primary locks and grouped secondary shapes, sparse fine strands, broad directional highlights, gravity/action-driven movement. No luminous outline on every strand.
+- Shading: one or two major coherent shadow groups with selective refinement, local colors, restrained gradients, sparse contact shadows and motivated reflected light. Keep quiet midtones.
+- Costume: believable panels, seams, closures, folds from weight/tension and established motifs. Patterns follow fabric geometry. Preserve intentional complexity; do not multiply lace layers, chains, buckles or embroidery between views.
+- Material separation: satin has controlled directional specular bands; velvet deep diffuse shadows; lace readable repeating patterns; metal a few sharp highlights; gemstones clear facets; cotton matte; leather structured reflections; skin matte. Use only materials relevant to design.
+- Palette: limited coherent color families, selective accents, deliberate value grouping. No mandatory purple, crimson, gold or black.
+- Lighting: a motivated dominant source; optional fill or localized rim. No mandatory bloom, particles, lens flare or cinematic grading.
+- Background: support narrative and silhouette; simplify secondary elements. Do not default to moon, petals, water, ribbons, ornate architecture or glowing crystals.
+
+Prompt only the rendering decisions relevant to the correction. Avoid generic demands for maximum detail, ultra-polish or a catalog of materials absent from the image. Keep identity constraints separate from the small task delta. See [artist-process.md](artist-process.md) for researched examples and a correction method.

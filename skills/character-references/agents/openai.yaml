@@ -1,0 +1,4 @@
+interface:
+  display_name: "Character References"
+  short_description: "Consistent approved face, body and head reference sets"
+  default_prompt: "Use $character-references to build a complete character reference set from my image."
