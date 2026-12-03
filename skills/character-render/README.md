@@ -1,4 +1,4 @@
-# Character Render 7.0
+# Character Render 7.0.1
 
 Copy this entire folder into your agent's supported skills directory. It is self-contained, including its scripts, templates, reviews and two Limona rendering examples. Invoke `character-render` from the host's skill picker, or use `$character-render` in an ordinary request. Slash presentation depends on the host; the actual entry point is this folder's `SKILL.md`.
 
@@ -21,4 +21,4 @@ For a supplied-image style transfer, preserve its background, objects, layout, c
 
 Python is optional. The stdlib utility `scripts/studio.py` prepares manifests, prompts and portable exports; Pillow is needed only for sheet assembly. For this workflow use `init WORKSPACE IDENTITY.json --source IMAGE --mode standalone`. Preserve a supplied scene with `preserve_source_scene: true`; keep it false or omitted for a new scene or neutral technical view. Pass the bundled example explicitly through `--style-reference IMAGE` when compiling/exporting. See `references/portability.md` for handoffs.
 
-The generator must be called separately. Exact likeness and cross-provider consistency remain visual checks; software validation cannot establish them. Runtime/manifest schema is 6.0; skill release is 7.0.
+The generator must be called separately. Exact likeness and cross-provider consistency remain visual checks; software validation cannot establish them. Runtime/manifest schema is 6.0; skill release is 7.0.1.

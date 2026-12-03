@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "character-studio",
-  "version": "7.0.0",
+  "version": "7.0.1",
   "description": "Character images, scene-preserving style transfers and consistent reference sets. Two PS2-informed presets with portable prompts and bundled rendering examples.",
   "author": {
     "name": "Character Studio contributors"

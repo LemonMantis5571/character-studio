@@ -21,3 +21,5 @@ The agent should attach the designated Limona example, not a portrait produced d
 ## Assess an output
 
 Review rendering, likeness and scene fidelity separately. A convincing style can still have the wrong face or background. Compare corrections with the original and the best previous candidate before calling them improvements. A preferred image does not become an approved canonical reference automatically.
+
+When a result already has the desired face and hair, correct a mismatched hand locally. Simplify its mesh/material detail while preserving gesture, nails and accessories. Do not make the whole image more angular. Compare subject scale, placement and crop as well as aspect ratio when assessing framing.

@@ -2,7 +2,7 @@
 name: character-render
 description: Generate individual character images, style transfers or portable prompts from user images or descriptions, preserving supplied scenes by default. Supports Ruins at dusk and Lantern noir.
 ---
-# Character Render v7.0
+# Character Render v7.0.1
 
 ## Purpose and invocation
 Create the requested individual image, style transfer or scene directly. Do not start a character reference pipeline. Invocation examples:
@@ -20,7 +20,7 @@ Use the user's supplied image or description; ask for one only if neither is ava
 For a supplied-image style transfer, preserve its background, objects, layout, camera, framing, gesture, lighting direction and palette unless the user explicitly changes them. Preserve monochrome sources as monochrome. Change the rendering of the whole existing scene; do not replace it with a preset backdrop, fog or ruins. A plain source backdrop stays plain. Read the named profile as a rendering treatment, not a scene brief. Technical reference sheets and explicitly requested new scenes follow their own scene requirements.
 
 ## Selectable rendering styles
-- For a named style, load only its entry from `references/style-profiles.json`. Available profiles are `ruins-at-dusk`, a textured PS2-style low-poly 3D preset with smooth vertex shading and distant grey-green haze, and `lantern-noir`, a dark faceted low-poly 3D style. These are independent options for any character, not mandatory defaults.
+- For a named style, load only its entry from `references/style-profiles.json`. Available profiles are `ruins-at-dusk`, a textured PS2-style low-poly 3D preset with smooth vertex shading and painted hair detail, and `lantern-noir`, a dark faceted low-poly 3D style. These are independent options for any character, not mandatory defaults.
 - Keep character identity, costume and proportions separate from rendering. A selected profile overrides the reference image's rendering and the identity record's default style for that image only. Keep reference roles explicit and record the selected profile in output metadata.
 - When a matching style example is supplied, attach it for rendering only after the relevant canonical identity references. If the user rejects its rendering or revises the style direction, stop reusing it as the style anchor. Do not attach the other profile's example unless a blend was explicitly requested. Label the role in the prompt; the style example's character design never overrides the target character. With the local CLI, pass it using `--style-reference IMAGE`; it remains separate from canonical identity and approval state.
 - Each profile includes `example_image`, relative to this skill's root, `example_sha256`, `example_subject` and `example_role`. Both bundled examples depict Limona, the red-haired mantis. Resolve the exact profile path, verify its hash, inspect and attach it as rendering-only when image inputs are supported and no newer user-selected example overrides it. Attach the user's identity image(s) first and the chosen Limona style example last. With the CLI, explicitly pass the resolved bundled image to `--style-reference`; `compile` does not auto-attach it. For text-only tools, use the profile text and report that the visual example could not be attached.
@@ -48,3 +48,6 @@ For a standalone workspace, use `init WORKSPACE IDENTITY.json --source IMAGE --m
 `scripts/studio.py compile` prepares a prompt; the host must call the image generator and attach the files. `export` creates a portable prompt and attachment folder; `--style-reference IMAGE` appends the rendering example. `--text-only` omits all images. Verify source hashes and record actual prompt, attachment roles/order, provider settings and output. Leave unavailable model/seed values unknown. The manifest schema remains version 6.0.
 
 For supplied-image transfers, set `preserve_source_scene: true` in the scene JSON and keep the original source among identity attachments. Use false or omit it for new scenes and neutral technical references. The style image never supplies the environment. Keep rendering fidelity, likeness and background fidelity as separate review findings. Use `evals/visual-review-rubric.md` for visual consistency claims; software checks do not prove visual consistency or cross-provider replication.
+
+## Local correction scope
+When the user approves the face and hair but identifies a hand or other local feature as the problem, preserve the accepted rendering and correct only that feature. Do not globally increase facets, change the jaw or nose, or replace textured hair with blocky strands. The user's selected visual balance controls the target; more polygonality is not automatically an improvement. Review the correction against the preferred image and report any change outside the requested area. Source framing requires matching subject scale, placement and crop, not merely aspect ratio.

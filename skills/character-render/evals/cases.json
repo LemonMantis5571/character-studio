@@ -163,5 +163,16 @@
       "source crop, camera and pose retained",
       "no fantasy ruins, fog or props added from preset name or style example"
     ]
+  },
+  {
+    "case": "hand-only rendering correction",
+    "input": "The face and hair are almost perfect; only the hand needs the same console-game rendering.",
+    "checks": [
+      "accepted face and hair preserved",
+      "hand gesture and digit count preserved",
+      "hand mesh/material detail adjusted locally",
+      "no global faceting or unrelated scene changes",
+      "changes outside correction area reported as regressions"
+    ]
   }
 ]

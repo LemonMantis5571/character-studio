@@ -33,3 +33,8 @@ Have two reviewers assess the outputs independently when available. Record disag
 
 ## Background fidelity
 Supplied-image transfers must preserve the source background, object layout, crop, viewpoint and color/monochrome treatment unless the user explicitly changes them. Review this independently from style and likeness. The preset name is not authorization to add scenery. Default backgrounds apply only when neither the source nor the user supplies a scene.
+
+## Local corrections
+Check that the named component improved without changing already accepted face, hair, pose, scene or composition. An under-stylized hand does not justify a global increase in facets. For hands compare digit count, finger overlaps, gesture, nail design and accessories as well as mesh/material treatment.
+
+For framing compare source-relative subject scale, placement, top/bottom crop and negative space. Matching aspect ratio or background color alone cannot establish framing fidelity.
