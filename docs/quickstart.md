@@ -1,5 +1,7 @@
 # First image
 
+Claude users can follow [Using Claude](claude.md) for plugin installation or skill uploads. Plugin installs use `/character-studio:character-render`; copying the individual folder uses `/character-render`. Generation requires an image tool in the host, otherwise the skill prepares a prompt and references for OpenAI.
+
 1. Copy the complete `character-render` folder from `skills/` into your agent's supported skills directory.
 2. Start a fresh chat and select `character-render` from the skill picker.
 3. Attach your photo, illustration or generated character image.

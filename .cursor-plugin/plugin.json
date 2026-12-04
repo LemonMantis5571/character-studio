@@ -1,7 +1,7 @@
 {
   "name": "character-studio",
-  "version": "7.0.1",
-  "description": "Character images, scene-preserving style transfers and consistent reference sets. Two PS2-informed presets with portable prompts and bundled rendering examples.",
+  "version": "7.1.0",
+  "description": "PS2-informed character images, scene-preserving style transfers and reference sets. Tested with OpenAI image generation; supports Claude skill and prompt workflows.",
   "author": {
     "name": "Character Studio contributors"
   },

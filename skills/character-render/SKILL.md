@@ -2,9 +2,11 @@
 name: character-render
 description: Generate individual character images, style transfers or portable prompts from user images or descriptions, preserving supplied scenes by default. Supports Ruins at dusk and Lantern noir.
 ---
-# Character Render v7.0.1
+# Character Render v7.1.0
 
 ## Purpose and invocation
+In a Claude Code plugin install, invoke `/character-studio:character-render`. Direct skill copies use `/character-render`; Codex uses `$character-render`.
+
 Create the requested individual image, style transfer or scene directly. Do not start a character reference pipeline. Invocation examples:
 
 ```text
@@ -13,6 +15,11 @@ $character-render lantern-noir prompt only: a portrait of my character.
 ```
 
 The style is optional; without one, preserve the source rendering or follow the user's specified art direction. Use the supplied picture as both identity and scene authority for a style transfer. A new composition, background or action must come from the user's scene request. Keep an existing character project unchanged when rendering a standalone image from its references.
+
+## Generation tool and tested scope
+Visual testing used OpenAI image generation through Codex's built-in image tool. The exact model identifier and seed were not exposed. Other generators and image generation through Claude remain unverified.
+
+Check whether the current host has an image-generation tool that accepts the required image inputs. Installing this skill does not provide one. In Claude or another host, use an available configured tool only with its actual supported controls. If no suitable tool is available, prepare a complete prompt and provide the actual reference files when file output is supported, otherwise identify the files to attach manually in an OpenAI image-capable interface. State that generation has not run. Do not substitute a text description for an attached identity image while claiming equivalent fidelity. The local utilities only compile and export prompts.
 
 ## Source and scene handling
 Use the user's supplied image or description; ask for one only if neither is available. Any character can be the subject. Python is optional. Load `references/identity.md` and `references/rendering.md` for design, `references/review.md` for inspection, and `references/adapters.md` for unfamiliar generator controls. For a portable prompt or another provider, read `references/portability.md`. A prompt-only request produces a prompt and attachment roles without generating an image.

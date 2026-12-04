@@ -1,6 +1,6 @@
 # Use your own character on another generator
 
-The two style profiles include text definitions and bundled rendering examples of Limona under `assets/styles/`. The user's own source image is the identity anchor; a Limona example never supplies that subject's face, clothing or anatomy. Resolve a profile's exact `example_image` relative to the skill root, verify `example_sha256`, inspect it and attach it after identity images. Do not substitute a test portrait or remember a superseded generic asset path. An explicitly user-selected replacement rendering example takes precedence. With the CLI, pass the resolved example using `--style-reference IMAGE`; compile does not select it automatically. For text-only tools, omit attachments and use the text definition. No original workspace paths, particular provider or paid account are required.
+The two style profiles include text definitions and bundled rendering examples of Limona under `assets/styles/`. The user's own source image is the identity anchor; a Limona example never supplies that subject's face, clothing or anatomy. Resolve a profile's exact `example_image` relative to the skill root, verify `example_sha256`, inspect it and attach it after identity images. Do not substitute a test portrait or remember a superseded generic asset path. An explicitly user-selected replacement rendering example takes precedence. With the CLI, pass the resolved example using `--style-reference IMAGE`; compile does not select it automatically. For text-only tools, omit attachments and use the text definition. Preparing a handoff requires no original workspace paths or paid account. Running it requires a separate image-generation service and any access that service needs. Visual testing used OpenAI image generation in Codex; other generators remain unverified.
 
 ## Python-free quick path
 
@@ -25,7 +25,7 @@ Scene example, applied to the user's own character:
 {"description":"Repairing a pocket watch at a tidy wooden bench","style_profile":"ruins-at-dusk","expression":"quiet concentration"}
 ```
 
-Use `ruins-at-dusk` for atmospheric low-poly 3D with soft shading and haze, or `lantern-noir` for dark faceted low-poly 3D. Use `source`, `auto` or omit the field to keep the source style. Do not combine profiles unless a blend is requested.
+Use `ruins-at-dusk` for textured low-poly 3D with smooth shading and painted diffuse detail, or `lantern-noir` for dark faceted low-poly 3D. Use `source`, `auto` or omit the field to keep the source style. Do not combine profiles unless a blend is requested.
 
 ## Reproducibility record
 

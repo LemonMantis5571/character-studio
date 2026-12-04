@@ -2,9 +2,11 @@
 name: character-references
 description: Build and maintain recurring-character reference projects with approved face, full-body, turnaround and head views. Supports Ruins at dusk and Lantern noir plus portable prompts.
 ---
-# Character References v7.0.1
+# Character References v7.1.0
 
 ## Purpose and invocation
+In a Claude Code plugin install, invoke `/character-studio:character-references`. Direct skill copies use `/character-references`; Codex uses `$character-references`.
+
 Build or resume a recurring-character reference project. Invocation examples:
 
 ```text
@@ -13,6 +15,11 @@ $character-references ruins-at-dusk Continue my approved character project.
 ```
 
 The style is optional; without one, preserve the source rendering or follow the user's specified art direction. Track approved identity through face, body and head references. Do not silently approve candidates or generate the whole set at once. If the user explicitly requests only a single sheet or a specific reference step, perform that step. The technical views deliberately use neutral lighting and a plain background for clarity. Later scene/style-transfer requests preserve a supplied scene unless the user changes it.
+
+## Generation tool and tested scope
+Visual testing used OpenAI image generation through Codex's built-in image tool. The exact model identifier and seed were not exposed. Other generators and image generation through Claude remain unverified.
+
+Check whether the current host has an image-generation tool that accepts the required image inputs. Installing this skill does not provide one. In Claude or another host, use an available configured tool only with its actual supported controls. If no suitable tool is available, prepare a complete prompt and provide the actual reference files when file output is supported, otherwise identify the files to attach manually in an OpenAI image-capable interface. State that generation has not run. Do not substitute a text description for an attached identity image while claiming equivalent fidelity. The local utilities only compile and export prompts.
 
 ## Source and scene handling
 Use the user's supplied image or description; ask for one only if neither is available. Any character can be the subject. Python is optional. Load `references/identity.md` and `references/rendering.md` for design, `references/review.md` for inspection, and `references/adapters.md` for unfamiliar generator controls. For a portable prompt or another provider, read `references/portability.md`. A prompt-only request produces a prompt and attachment roles without generating an image.

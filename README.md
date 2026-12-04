@@ -4,6 +4,8 @@
 
 Two commands. Two rendering presets. Use your own photos, illustrations, generated images or character descriptions. The image generator runs in your agent; this repository supplies the instructions, references and portable prompt tools.
 
+**Visually tested with OpenAI image generation in Codex.** Claude can use the skills to prepare prompts and references, or call a configured image tool. Installing the skills does not add an image generator. Other generators and generation through Claude have not been visually tested.
+
 ## Choose a command
 
 | Command | Use it for |
@@ -32,6 +34,26 @@ Limona is the rendering example, not a required character. The agent attaches yo
 
 ## Install
 
+### Claude Code plugin
+
+Run these commands inside Claude Code:
+
+```text
+/plugin marketplace add LemonMantis5571/character-studio
+/plugin install character-studio@character-studio
+```
+
+Start a fresh session, attach your source image and invoke either skill:
+
+```text
+/character-studio:character-render ruins-at-dusk Apply this style to my attached image.
+/character-studio:character-references lantern-noir Build a reference set from my character.
+```
+
+For Claude chat uploads, direct skill installation, and the image-tool requirement, see [Using Claude](docs/claude.md).
+
+### Individual skill folders
+
 Download this repository or clone it:
 
 ```sh
@@ -44,10 +66,11 @@ Copy either or both complete folders from `skills/` into a supported skills dire
 |---|---|
 | Codex | `~/.codex/skills/` |
 | Cursor | `~/.cursor/skills/` |
+| Claude Code | `~/.claude/skills/` or project `.claude/skills/` |
 
 Keep each folder's scripts, templates and images together. Open a fresh chat or refresh the host's skill discovery, then select the command. For a host with a different skills directory, use that host's supported location.
 
-The repository also includes a plugin manifest and a Cursor plugin manifest pointing at `skills/`. It is not currently advertised as a marketplace listing. [Installation and first image →](docs/quickstart.md)
+The repository includes generic, Cursor and Claude Code plugin manifests. The Claude marketplace above is maintained in this repository; no official marketplace listing is claimed. [Installation and first image →](docs/quickstart.md)
 
 ## What stays consistent
 
@@ -60,6 +83,7 @@ Each skill is self-contained. You can install or share one folder independently.
 
 ## Guides
 
+- [Using Claude and tested generation scope](docs/claude.md)
 - [First image and installation](docs/quickstart.md)
 - [Preset selection and reference roles](docs/styles.md)
 - [Recurring-character workflow](docs/reference-workflow.md)
@@ -67,6 +91,8 @@ Each skill is self-contained. You can install or share one folder independently.
 - [Contributing and reporting a visual problem](CONTRIBUTING.md)
 
 ## Limits
+
+Visual testing used the built-in OpenAI image-generation tool in Codex. The tool did not expose an exact model identifier or seed. Claude Code package validation checks installation metadata and skill structure, not generated images. No end-to-end OpenAI image-tool integration in Claude or visual results from other providers have been verified.
 
 Generated likeness, hands and geometry can drift. These presets are visual targets, not a claim that the output was rendered on console hardware. Repeatability varies by generator; exact cross-provider consistency has not been established. A saved seed or precise model setting is recorded only when the host actually exposes it. Visual examples are evaluated separately from code tests.
 

@@ -1,0 +1,20 @@
+{
+  "name": "character-studio",
+  "version": "7.1.0",
+  "description": "PS2-informed character images, scene-preserving style transfers and reference sets. Tested with OpenAI image generation; supports Claude skill and prompt workflows.",
+  "author": {
+    "name": "Character Studio contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "character-design",
+    "image-generation",
+    "style-transfer",
+    "ps2",
+    "game-art",
+    "reference-sheets",
+    "portable-prompts"
+  ],
+  "homepage": "https://github.com/LemonMantis5571/character-studio#readme",
+  "repository": "https://github.com/LemonMantis5571/character-studio"
+}

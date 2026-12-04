@@ -22,11 +22,18 @@ def load_json(path):
 def check():
     plugin = load_json(ROOT / 'plugin.json')
     cursor = load_json(ROOT / '.cursor-plugin/plugin.json')
-    assert plugin['name'] == cursor['name'] == 'character-studio'
-    assert plugin['version'] == cursor['version']
+    claude = load_json(ROOT / '.claude-plugin/plugin.json')
+    marketplace = load_json(ROOT / '.claude-plugin/marketplace.json')
+    assert plugin['name'] == cursor['name'] == claude['name'] == 'character-studio'
+    assert plugin['version'] == cursor['version'] == claude['version']
     assert re.fullmatch(r'\d+\.\d+\.\d+', plugin['version'])
-    assert plugin['license'] == cursor['license'] == 'MIT'
+    assert plugin['license'] == cursor['license'] == claude['license'] == 'MIT'
     assert cursor['skills'] == './skills/'
+    assert marketplace['name'] == 'character-studio' and marketplace['owner']['name']
+    assert len(marketplace['plugins']) == 1
+    entry = marketplace['plugins'][0]
+    assert entry['name'] == claude['name'] and entry['source'] == './'
+    assert (ROOT / entry['source'] / '.claude-plugin/plugin.json').is_file()
     assert {p.name for p in (ROOT / 'skills').iterdir() if p.is_dir()} == set(SKILLS)
     for name in SKILLS:
         skill = ROOT / 'skills' / name

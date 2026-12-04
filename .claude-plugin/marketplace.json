@@ -1,0 +1,14 @@
+{
+  "name": "character-studio",
+  "description": "Character Studio skills for PS2-informed rendering and character reference workflows. Visually tested with OpenAI image generation.",
+  "owner": {
+    "name": "Character Studio contributors"
+  },
+  "plugins": [
+    {
+      "name": "character-studio",
+      "source": "./",
+      "description": "PS2-informed character images, scene-preserving style transfers and reference sets. Tested with OpenAI image generation; supports Claude skill and prompt workflows."
+    }
+  ]
+}
