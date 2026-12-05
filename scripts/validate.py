@@ -53,6 +53,9 @@ def check():
             assert asset.is_relative_to(skill.resolve()) and asset.is_file()
             assert profile['example_subject'] == 'Limona, the red-haired mantis'
             assert hashlib.sha256(asset.read_bytes()).hexdigest() == profile['example_sha256']
+            if profile.get('source_transfer_template'):
+                recipe = (skill / profile['source_transfer_template']).resolve()
+                assert recipe.is_relative_to(skill.resolve()) and recipe.is_file()
         schema = load_json(skill / 'templates/scene.schema.json')
         named = set(schema['properties']['style_profile']['enum']) - {None, '', 'source', 'auto'}
         assert named == PROFILES

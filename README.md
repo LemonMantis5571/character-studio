@@ -79,10 +79,23 @@ The repository includes generic, Cursor and Claude Code plugin manifests. The Cl
 - Reference projects advance through reviewed candidates. A one-off render does not require turnarounds.
 - Prompts and actual attachment roles can be exported for another image-capable generator.
 
+## New poses and camera angles
+
+Use your character as the identity source and another image as a pose guide. Keep the guide's posture separate from its character, outfit and rendering:
+
+```text
+/character-render ruins-at-dusk Use image 1 as my character and image 2 only as a pose guide.
+Keep my character's proportions, outfit and background. Match the guide's low camera angle.
+```
+
+The skill plans body support, joint chains, contacts, overlap and foreshortening before rendering. It supports reclining or bent-leg poses and half-turns with requested props. It does not copy a prop automatically from the guide. The optional local tools accept `--pose-reference IMAGE`; see [Pose references](skills/character-render/references/posing.md).
+
 Each skill is self-contained. You can install or share one folder independently. No Python is required for normal agent use. Optional local tools use Python 3.9+; Pillow is needed only for assembling sheets. No image-generation API key is stored or required by those tools.
 
 ## Guides
 
+- [Pose and camera references](skills/character-render/references/posing.md)
+- [PS2 first-generation evaluation](docs/ps2-evaluation.md)
 - [Using Claude and tested generation scope](docs/claude.md)
 - [First image and installation](docs/quickstart.md)
 - [Preset selection and reference roles](docs/styles.md)
@@ -91,6 +104,8 @@ Each skill is self-contained. You can install or share one folder independently.
 - [Contributing and reporting a visual problem](CONTRIBUTING.md)
 
 ## Limits
+
+The latest Ruins at dusk confirmation batch had **9/10 first-generation agreed passes across seven source images**, reviewed independently by two AI reviewers. One stage image still changed body proportions. This small, reused test suite does not establish a 90% success rate on unseen images or on new poses. [Method, history and limits](docs/ps2-evaluation.md).
 
 Visual testing used the built-in OpenAI image-generation tool in Codex. The tool did not expose an exact model identifier or seed. Claude Code package validation checks installation metadata and skill structure, not generated images. No end-to-end OpenAI image-tool integration in Claude or visual results from other providers have been verified.
 

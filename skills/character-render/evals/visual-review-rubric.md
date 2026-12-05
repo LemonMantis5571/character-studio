@@ -21,7 +21,7 @@ An image passes only with at least 5 of 6 checks, with checks 1, 2, 3 and 6 mand
 
 ## Separate likeness gate for image-based identities
 
-For Ruins at dusk, apply the same identity gate below. Assess economical geometry through angular silhouette edges, simple fingers and sparse hair mesh sections/cards; skin should have smooth vertex shading rather than a triangular mosaic. Eyes, lips, fabric motifs and hair streaks should read as limited-resolution diffuse texture detail. Check for restrained game-like lighting and texture softness rather than polished PBR materials or an all-over blur filter. Distant grey-green haze should stay behind the subject when that setting is unspecified. Local colors and facial geometry must remain recognizable. Any glow must come from an existing luminous feature. Do not apply Lantern noir's pronounced flat facets to this profile. One successful image does not establish repeated consistency across subjects or providers.
+For Ruins at dusk, apply the same identity gate below. Assess economical geometry through angular silhouette edges, simple fingers and sparse hair mesh sections/cards; skin should have smooth vertex shading rather than a triangular mosaic. Eyes, lips, fabric motifs and hair streaks should read as limited-resolution diffuse texture detail. Check for restrained game-like lighting and texture softness rather than polished PBR materials or an all-over blur filter. A supplied scene remains unchanged. Do not add haze or a preset backdrop; introduce atmospheric effects only when the user requests them. Local colors and facial geometry must remain recognizable. Any glow must come from an existing luminous feature. Do not apply Lantern noir's pronounced flat facets to this profile. One successful image does not establish repeated consistency across subjects or providers.
 
 For photo or character-image transfers, also compare face silhouette, eye shape/spacing, nose, lips, expression and signature marking placement against the identity source. Record each as pass, fail or not observable with concrete evidence. Hair, outfit and color recognition alone cannot pass this gate. An unresolved change the user specifically asked to correct fails the likeness gate even when all rendering checks pass. For text-defined subjects, mark exact visual likeness not observable and assess only described design facts.
 
@@ -38,3 +38,21 @@ Supplied-image transfers must preserve the source background, object layout, cro
 Check that the named component improved without changing already accepted face, hair, pose, scene or composition. An under-stylized hand does not justify a global increase in facets. For hands compare digit count, finger overlaps, gesture, nail design and accessories as well as mesh/material treatment.
 
 For framing compare source-relative subject scale, placement, top/bottom crop and negative space. Matching aspect ratio or background color alone cannot establish framing fidelity.
+
+## Ruins at dusk first-generation benchmark
+
+Before testing, choose the source suite, repeat cases, target success rate, exact recipe, attachment order, source-visible identity facts and reviewer criteria. Keep a user-approved rendering as the positive control. Freeze the complete submitted prompts and reference hashes before producing the confirmation outputs. Development and calibration outputs do not enter the confirmation numerator or denominator.
+
+For each image, both reviewers independently check all seven mandatory gates:
+
+1. The output reads as a textured 3D game model rather than a photograph or a 2D illustration.
+2. Materials use painted diffuse detail and restrained game-like lighting and reflections.
+3. Silhouettes, grouped hair and any visible hands show economical geometry with a consistent treatment.
+4. Facial shading stays continuous and soft, with no drawn mesh grid, tiled skin or flat face patches.
+5. Likeness and expression remain within the degree of simplification accepted in the positive control. Material changes to eye or mouth openings, proportions, apparent age or signature markings fail.
+6. Source background, palette or monochrome treatment, pose, crop, scale and placement remain recognizable without invented scenery.
+7. Anatomy, clothing edges and signature accessory construction remain intact. A hollow pendant becoming a solid plate or a gem-centered ring becoming flowers is a design change, not material simplification.
+
+An image passes only when every mandatory gate passes. Report each reviewer's findings and any disagreement. Use the conservative agreed-pass count when reporting a jointly reviewed rate. A blocked or failed generation is not a successful delivery. Missing outputs or reviews leave a batch incomplete. Keep all attempts; retries never replace first-generation samples. If the user requires first-generation success, correction passes cannot count toward that target.
+
+Record the exact numerator, denominator, unique source count, repeats, generator and recipe revision. A result on a fixed source suite is not universal accuracy, hardware authenticity, cross-provider validation or proof of performance on unseen subjects. When revising a failed configuration, retain its results and freeze a fresh confirmation batch for the revised configuration. Do not keep drawing unchanged batches until one happens to pass and report only that batch.

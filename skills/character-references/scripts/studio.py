@@ -143,6 +143,11 @@ def prompt_data(value):
   return None if value.strip().lower() in {'unknown','unspecified','auto'} else value.strip() or None
  return value
 
+def contains_inference(value):
+ if isinstance(value,dict): return value.get('status')=='inferred' or any(contains_inference(v) for v in value.values())
+ if isinstance(value,list): return any(contains_inference(v) for v in value)
+ return False
+
 def fact_lines(value,label='',status=None):
  """Render selected drawing facts without passing storage syntax to the generator."""
  if isinstance(value,dict):
@@ -158,16 +163,17 @@ def fact_lines(value,label='',status=None):
  certainty=' ('+status+')' if status in ('confirmed','inferred') else ''
  return ['- '+(label[:1].upper()+label[1:] if label else 'Detail')+certainty+': '+display]
 
-def style_attachment(file):
+def guide_attachment(file,role):
  source=Path(file).resolve(); digest=hashlib.sha256(source.read_bytes()).hexdigest()
- return {'id':'style-'+digest[:12],'path':str(source),'role':'style','sha256':digest}
+ return {'id':role+'-'+digest[:12],'path':str(source),'role':role,'sha256':digest}
 
-def compile_prompt(m,task,scene,workspace=None,reference_ids=None,text_only=False,style_reference=None):
+def compile_prompt(m,task,scene,workspace=None,reference_ids=None,text_only=False,style_reference=None,pose_reference=None):
  identity=m['identities'][str(m['revision'])]
  if 'preserve_source_scene' in scene and type(scene['preserve_source_scene']) is not bool: raise ValueError('preserve_source_scene must be a boolean')
  preserve_scene=scene.get('preserve_source_scene',False)
  technical=task in {'face','front','body_sheet','head_sheet','detail','body_left','body_right','body_back','head_front','head_left45','head_right45','head_left','head_right','head_back'}
  if preserve_scene and technical: raise ValueError('preserve_source_scene is for scene transfers, not technical neutral references')
+ if technical and pose_reference is not None and not text_only: raise ValueError('Pose guides are for creative scenes; technical reference views have fixed neutral layouts')
  if reference_ids is None: reference_ids=scene.get('reference_ids')
  if reference_ids is not None:
   if not isinstance(reference_ids,list) or any(not isinstance(i,str) for i in reference_ids) or len(reference_ids)!=len(set(reference_ids)): raise ValueError('reference_ids must be a list of unique approved asset IDs')
@@ -175,11 +181,16 @@ def compile_prompt(m,task,scene,workspace=None,reference_ids=None,text_only=Fals
   if not set(reference_ids)<=pool.keys(): raise ValueError('References must be approved in current revision')
   refs=[pool[i] for i in reference_ids]
  else: refs=select(m,task)
+ if preserve_scene and reference_ids is None and not text_only:
+  original=next((a for a in reversed(active(m)) if a['role']=='original'),None)
+  if original and all(a['id']!=original['id'] for a in refs): refs.append(original)
  if text_only: refs=[]
  if preserve_scene and not refs: raise ValueError('preserve_source_scene requires an attached identity image; text-only or style-only references cannot preserve a source scene')
  if workspace is not None: refs=[{**a,'path':str(verified_asset(workspace,a))} for a in refs]
- style_ref=style_attachment(style_reference) if style_reference is not None and not text_only else None
- attachments=refs+([style_ref] if style_ref else [])
+ style_ref=guide_attachment(style_reference,'style') if style_reference is not None and not text_only else None
+ pose_ref=guide_attachment(pose_reference,'pose_guide') if pose_reference is not None and not text_only else None
+ composition_change=pose_ref is not None or any(scene.get(k) not in (None,'','auto','source','canonical') for k in ('pose','camera','framing'))
+ attachments=refs+([pose_ref] if pose_ref else [])+([style_ref] if style_ref else [])
  scene_anchor=next((a for a in refs if a['role']=='original'),refs[0]) if preserve_scene else None
  profile_id=scene.get('style_profile'); profile=None
  if profile_id not in (None,'','auto','source'):
@@ -197,34 +208,52 @@ def compile_prompt(m,task,scene,workspace=None,reference_ids=None,text_only=Fals
  else: rendering=('Match the supplied rendering reference and explicit style delta.' if refs else 'Use the identity record source style and explicit style delta.')+' Use readable large shapes and selective detail. Preserve proportions and design density; add no ornaments as a quality upgrade.'
  if not refs and not profile and not style_ref and not identity.get('style'): rendering+=' If no rendering treatment is specified, default this original design to deliberate 2D Japanese anime illustration.'
  if profile and style_ref: rendering+=' The style-only reference is a concrete rendering example for this selected profile, not a character design source.'
+ if composition_change: rendering+=' Explicit requested pose, camera and framing changes take priority over unchanged-source composition defaults.'
  delta=prompt_data({k:v for k,v in scene.items() if k not in ('style_profile','reference_ids','preserve_source_scene') and v not in ('auto','')}) or {}
  fidelity_note=None if refs else 'No visual references are attached. Identity is described in text only; lower visual fidelity is expected, and exact image-specific geometry is unavailable.'
  if not refs and style_ref: fidelity_note='Only a rendering reference is attached; no visual identity reference is attached. Identity is described in text only; lower visual fidelity is expected, and exact image-specific geometry is unavailable.'
+ if not refs and pose_ref: fidelity_note='A pose guide is attached, but no visual identity reference is attached. Use the described target identity; the guide supplies posture, not appearance. Exact visual likeness is unavailable.'
  reference_labels=[]
  for index,a in enumerate(attachments,1):
   if a['role']=='style':
    role='rendering style only. Use only its rendering treatment. Do not copy its character identity, anatomy, costume, pose or composition. Never use it for facial geometry.'
    if preserve_scene: role+=' It supplies no background, layout, framing, lighting or palette for this transfer.'
+  elif a['role']=='pose_guide':
+   role='pose guide only. Transfer posture, limb placement, joint bends, contacts, overlaps and foreshortening. Do not copy its identity, proportions, outfit, props, background or rendering. Copy its camera and framing only when the scene explicitly requests that composition.'
   else:
    role=a['role'].replace('_',' ')+'. Use for canonical identity and design. Preserve its pose or composition when the scene explicitly requests that element; otherwise follow the scene request.'
-   if scene_anchor and a['id']==scene_anchor['id']: role+=' This is the source scene anchor for background, layout, framing, pose, subject placement and palette.'
+   if pose_ref and a['role']=='pose': role+=' This approved target snapshot supplies appearance only; it does not prescribe posture. Use the separately labeled pose guide for the new posture.'
+   if scene_anchor and a['id']==scene_anchor['id']: role+=(' This is the source scene anchor for unchanged background objects, palette and lighting; explicit composition changes take priority.' if composition_change else ' This is the source scene anchor for background, layout, framing, pose, subject placement and palette.')
   reference_labels.append('Reference image '+str(index)+': '+role)
  reference_line='\n'.join(reference_labels)
  if fidelity_note: reference_line=(reference_line+'\n' if reference_line else '')+fidelity_note
  lines=['Generate exactly one character image. Preserve confirmed identity; inferred details are provisional. Do not treat unknown features as facts.', 'Identity facts:\n'+('\n'.join(fact_lines(prompt_identity)) or 'No additional identity facts specified.'), 'Requested image: '+task.replace('_',' '), 'Scene request:\n'+('\n'.join(fact_lines(delta)) or 'No additional scene changes specified.'),reference_line,'Rendering: '+rendering]
  if refs: lines+=['Source likeness: Identity references determine the target geometry, not rendering-only examples. For subjects with a face, preserve the source facial silhouette, relative feature size and spacing, and markings. Preserve the source expression unless an expression change is explicitly requested. Rendering simplification changes planes and shading, not identity geometry; change identity geometry only when an explicit redesign is requested. Preserve nonhuman anatomy and absent features; never add a face or human parts to a subject without them.']
  if technical: lines+=['Technical reference: neutral diffuse light, plain light background, no scene effects. '+{'face':'Head to upper chest; yaw 15–25 degrees; relaxed expression. Preserve the canonical eye or sensor count and natural occlusion; do not invent additional eyes.','front':'Straight neutral front A-pose, entire body, near-orthographic.','body_sheet':'Four equal views FRONT, LEFT PROFILE, BACK, RIGHT PROFILE; shared scale and ground; yaw 0,-90,180,+90.','head_sheet':'Six views FRONT, 3/4 LEFT, 3/4 RIGHT, LEFT PROFILE, RIGHT PROFILE, BACK; yaw 0,-45,+45,-90,+90,180; constant scale.','detail':'Close-up only of requested detail.'}.get(task,'Single requested view, matching canonical scale and angle.')]
+ elif preserve_scene and composition_change: lines+=['Keep the source environment, existing objects, palette and lighting unless the scene explicitly changes them. Apply the requested posture and any explicitly requested camera or framing changes. Preserve unspecified composition features, making only the necessary framing accommodation for the new pose. Keep plain backgrounds plain and monochrome sources monochrome. Pose and style guides supply no environment or unrequested props.']
  elif preserve_scene: lines+=['Preserve the source scene anchor background, layout, framing, camera, lighting, pose and subject placement. Keep its palette, including black-and-white or grayscale when present; do not colorize a monochrome source or tint a gray backdrop. Keep plain backgrounds plain, with no added scenery or atmospheric effects. Do not reframe, crop or reposition the subject. Scene preservation takes priority over profile defaults for background, lighting, palette and composition. Apply the selected rendering treatment to the existing scene rather than inventing a new one. Rendering-only examples supply no scene content.']
  else: lines+=['Follow the requested composition, including explicit requests to retain the source pose or framing. Choose action, pose or camera only where unspecified; identity references otherwise do not prescribe the layout.']
+ if pose_ref: lines+=['Pose plan: use the target character anatomy and proportions. Connect each visible limb through its joints; establish body support, hand-to-body or hand-to-prop contacts, and front-to-back overlap before detail. A hidden limb remains hidden rather than becoming an extra limb. Preserve existing appendages and keep hair, wings and clothing separate from limbs. Use only props explicitly requested in the scene. Contacts must use existing target surfaces; keep the hand visibly on the specified surface rather than inventing a garment opening. If no camera change is requested, retain the requested or source camera.']
+ recipe=None
+ if preserve_scene and not composition_change and profile and len(refs)==1 and style_ref and style_ref['sha256']==profile['example_sha256'] and profile.get('source_transfer_template'):
+  recipe=profile['source_transfer_template']
+  lines=[(ROOT/recipe).read_text(encoding='utf-8').strip()]
+  extra_identity=prompt_data({k:v for k,v in prompt_identity.items() if k!='name'})
+  if extra_identity:
+   label='Additional identity notes. Inferred details remain provisional and do not override source evidence:' if contains_inference(extra_identity) else 'Additional confirmed identity facts:'
+   lines+=[label+'\n'+'\n'.join(fact_lines(extra_identity))]
+  if delta: lines+=['Explicit requested changes, which take priority where stated:\n'+'\n'.join(fact_lines(delta))]
  result={'prompt':'\n\n'.join(lines),'references':[{'id':a['id'],'path':a['path'],'role':a['role'],'sha256':a['sha256']} for a in attachments],'style_profile':profile_id,'text_only':text_only,'fidelity_note':fidelity_note,'provenance':{'identity_revision':m['revision'],'identity':identity,'scene':scene,'reference_ids':[a['id'] for a in refs],'reference_assets':[{k:a[k] for k in ('id','role','revision','reference_ids','metadata','created') if k in a} for a in refs]}}
+ if recipe: result['provenance']['prompt_recipe']=recipe
  if style_ref: result['provenance']['style_reference']=dict(style_ref)
+ if pose_ref: result['provenance']['pose_reference']=dict(pose_ref)
  if preserve_scene: result['provenance']['source_scene_reference_id']=scene_anchor['id']
  return result
 
-def export(w,task,scene,out,reference_ids=None,text_only=False,style_reference=None):
+def export(w,task,scene,out,reference_ids=None,text_only=False,style_reference=None,pose_reference=None):
  out=Path(out)
  if out.exists(): raise ValueError('Export output already exists; choose a new directory')
- result=compile_prompt(load(w),task,scene,workspace=w,reference_ids=reference_ids,text_only=text_only,style_reference=style_reference)
+ result=compile_prompt(load(w),task,scene,workspace=w,reference_ids=reference_ids,text_only=text_only,style_reference=style_reference,pose_reference=pose_reference)
  # Reserve a fresh directory only after compilation and hash checks succeed.
  out.mkdir(parents=True,exist_ok=False)
  for ref in result['references']:
@@ -261,14 +290,14 @@ def main():
   if cmd=='add': s.add_argument('--refs',nargs='*',default=[]); s.add_argument('--metadata')
   if cmd in ('approve','reject'): s.add_argument('--reason',default=''); s.add_argument('--critical',action='store_true')
   if cmd=='approve': s.add_argument('--accept-critical',nargs='+',default=[])
-  if cmd in ('compile','export'): s.add_argument('--refs',nargs='*'); s.add_argument('--text-only',action='store_true'); s.add_argument('--style-reference')
+  if cmd in ('compile','export'): s.add_argument('--refs',nargs='*'); s.add_argument('--text-only',action='store_true'); s.add_argument('--style-reference'); s.add_argument('--pose-reference')
  a=p.parse_args(); w=a.workspace
  if a.cmd=='init': result=init(w,a.identity,a.description_only,a.source,a.mode)
  elif a.cmd=='add': result=add(w,a.role,a.file,a.refs,read(a.metadata) if a.metadata else None)
  elif a.cmd=='review': result=review(w,a.id,a.report)
  elif a.cmd in ('approve','reject'): result=decide(w,a.id,a.cmd=='approve',a.reason,a.critical,getattr(a,'accept_critical',[]))
- elif a.cmd=='compile': result=compile_prompt(load(w),a.task,read(a.scene),w,a.refs,a.text_only,a.style_reference)
- elif a.cmd=='export': result=export(w,a.task,read(a.scene),a.output,a.refs,a.text_only,a.style_reference)
+ elif a.cmd=='compile': result=compile_prompt(load(w),a.task,read(a.scene),w,a.refs,a.text_only,a.style_reference,a.pose_reference)
+ elif a.cmd=='export': result=export(w,a.task,read(a.scene),a.output,a.refs,a.text_only,a.style_reference,a.pose_reference)
  elif a.cmd=='select': result=select(load(w),a.task,w)
  elif a.cmd=='status': result=load(w); validate(result)
  elif a.cmd=='finalize': result=advance(w)

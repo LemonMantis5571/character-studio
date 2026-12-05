@@ -1,0 +1,120 @@
+{
+  "skill_release": "7.2.0",
+  "profile": "ruins-at-dusk",
+  "result_type": "observed first-generation success on a fixed source suite",
+  "reviewers": "two independent AI visual reviewers",
+  "passed": 9,
+  "attempted": 10,
+  "distinct_sources": 7,
+  "repeat_pairs": 3,
+  "agreed_repeat_pair_passes": 3,
+  "provider": "OpenAI built-in image generation in Codex",
+  "tool": "image_gen.imagegen",
+  "model": null,
+  "seed": null,
+  "recipe": "skills/character-render/templates/ruins-source-transfer.txt",
+  "recipe_text_sha256": "53450b76ed52f07ccf5623408f4aab2e120a3355abb8e2a39988dd07c40f8852",
+  "source_facts": "Visible-only source notes frozen before generation; uncertain construction not asserted.",
+  "visual_scope": "One source identity/scene image plus the designated Limona rendering example; no new pose or camera request.",
+  "sole_failure": "06-stage: altered body proportions and neckline",
+  "limits": [
+    "Small source set reused during development",
+    "Subjective AI review calibrated to a user-approved rendering",
+    "Not a 90% reliability estimate for unseen subjects",
+    "Pose generation and other providers not evaluated at this rate"
+  ],
+  "cases": [
+    {
+      "id": "01-red-black",
+      "source_id": "red-black",
+      "source_sha256": "788f22f1fbf495f360914a9917fd9d3a756b46631ae74a4dacd16aa3e614b41d",
+      "prompt_sha256": "aa9f7d15475c2c877f6376dd0c8fda28c49ae64e09ca5408a5b18fa78270b8f3",
+      "output_sha256": "7bc5fd299a8d001bf4dabb7c953a3cbdf9e39b93f37ede9e860ed7996e59ac8a",
+      "agreed_pass": true,
+      "failed_gates": []
+    },
+    {
+      "id": "02-hand-pink",
+      "source_id": "hand-pink",
+      "source_sha256": "f8daf346c439745a27a45d4ba4eed411b2fc4ced48d84c9d31d8602c3790fe7e",
+      "prompt_sha256": "213111c439e6151a83a079c6de016b75853c5749b8c140443c9652a5f6aee244",
+      "output_sha256": "d7a2e46b5527d02704a3bb37c8edb4e9f292397cf3fd2045ade6f471e796e677",
+      "agreed_pass": true,
+      "failed_gates": []
+    },
+    {
+      "id": "03-monochrome",
+      "source_id": "monochrome",
+      "source_sha256": "65c624c13e1408903c884a12453c7158f934b1db5a1698b413fac825787d57d9",
+      "prompt_sha256": "65b2579c889355963e526337629dc9acdefb5df9f104765315416fc2322ba9fd",
+      "output_sha256": "5739222e32f0b3872ac46a6f3f6d3e1e334e97ad5049fb0661be7fa49b051261",
+      "agreed_pass": true,
+      "failed_gates": []
+    },
+    {
+      "id": "04-blue-punk",
+      "source_id": "blue-punk",
+      "source_sha256": "a16ddbe29a420bda220c9583cdfb235fa31857506985ae779fdd9c3c0bf98c18",
+      "prompt_sha256": "95e61100ea469fad9e465fe9a6b03bca822d89ab6d99d4749f29cfd827bab07f",
+      "output_sha256": "b0ccdc04383641be3ac72cfc78c77dd955826f410ad571a5c49964a951f468e5",
+      "agreed_pass": true,
+      "failed_gates": []
+    },
+    {
+      "id": "05-blonde-nails",
+      "source_id": "blonde-nails",
+      "source_sha256": "eeeb385ecf97dfa94d47ada59f1a8c75a3808ba3643bd35c920ea283102b01fd",
+      "prompt_sha256": "6bdcad05768a28d011a058b4eb19460add74adcfdc831cca2906a7ab81355f9f",
+      "output_sha256": "87d19255779b4c3c8af07a6f47c62ce2de9fa0cd274d9253038c595ac1fda59e",
+      "agreed_pass": true,
+      "failed_gates": []
+    },
+    {
+      "id": "06-stage",
+      "source_id": "stage",
+      "source_sha256": "0eb6d66ab128380a24442ec2a0543d40a87fd11ef805c65e7924a51eba4ee133",
+      "prompt_sha256": "33549489dca897e79c7db0df330bda3ec6db9f9ce459a2a77e07c0959329e03d",
+      "output_sha256": "f6714e7ecef024aa7e8da031a52052adbfa44e56408c16551e6aab07b7f99a8b",
+      "agreed_pass": false,
+      "failed_gates": [
+        "design_anatomy"
+      ]
+    },
+    {
+      "id": "07-limona",
+      "source_id": "limona",
+      "source_sha256": "855385a419d996aaa0c4cca1363fbbbdd8d4f54ba87e1248a4d60e90123a5237",
+      "prompt_sha256": "2b7e22220b2a4c364814186efe6571d0e612eac032913d34f126f038c8092073",
+      "output_sha256": "27094556ef6c79e6e50ea124e7c120e6d4e14a8eea6943981776006d9d34c89c",
+      "agreed_pass": true,
+      "failed_gates": []
+    },
+    {
+      "id": "08-red-black",
+      "source_id": "red-black",
+      "source_sha256": "788f22f1fbf495f360914a9917fd9d3a756b46631ae74a4dacd16aa3e614b41d",
+      "prompt_sha256": "aa9f7d15475c2c877f6376dd0c8fda28c49ae64e09ca5408a5b18fa78270b8f3",
+      "output_sha256": "6790899d60a22fbe9a4a8e20db27b1451b8015bd16d6de1df4cf567ab2ce2aa1",
+      "agreed_pass": true,
+      "failed_gates": []
+    },
+    {
+      "id": "09-hand-pink",
+      "source_id": "hand-pink",
+      "source_sha256": "f8daf346c439745a27a45d4ba4eed411b2fc4ced48d84c9d31d8602c3790fe7e",
+      "prompt_sha256": "213111c439e6151a83a079c6de016b75853c5749b8c140443c9652a5f6aee244",
+      "output_sha256": "0d53ea1c7d68e88de2783356f93e64a9d5af3c8f34b0addb107fdaebb90cd862",
+      "agreed_pass": true,
+      "failed_gates": []
+    },
+    {
+      "id": "10-monochrome",
+      "source_id": "monochrome",
+      "source_sha256": "65c624c13e1408903c884a12453c7158f934b1db5a1698b413fac825787d57d9",
+      "prompt_sha256": "65b2579c889355963e526337629dc9acdefb5df9f104765315416fc2322ba9fd",
+      "output_sha256": "145ee70a712efd0663b37b890b5042ec765985840e9cc375f9fdcbad759d3bff",
+      "agreed_pass": true,
+      "failed_gates": []
+    }
+  ]
+}

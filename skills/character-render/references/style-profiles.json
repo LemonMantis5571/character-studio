@@ -6,7 +6,8 @@
     "example_image": "assets/styles/limona-ruins-at-dusk.png",
     "example_sha256": "865eca6044e5c8ccc53a9a7e2966c6962532cd399b41e75e8dc03b9cf8269ea5",
     "example_subject": "Limona, the red-haired mantis",
-    "example_role": "Rendering only; never target identity, face, anatomy, costume, pose or composition."
+    "example_role": "Rendering only; never target identity, face, anatomy, costume, pose or composition.",
+    "source_transfer_template": "templates/ruins-source-transfer.txt"
   },
   "lantern-noir": {
     "name": "Lantern noir",

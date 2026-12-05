@@ -14,6 +14,8 @@ Ruins at dusk keeps the face smoothly shaded. Do not add flat cheek patches or a
 1. **Your image:** subject identity and, during a transfer, its pose, composition and environment.
 2. **The selected Limona example:** rendering only.
 
+A requested new pose can add a pose-only guide between identity and rendering inputs. It supplies posture and limb relationships; identity and clothing stay with the target. Camera and framing transfer only when requested. The original background can remain while posture changes. See [Pose references](../skills/character-render/references/posing.md). New poses bypass the source-locked transfer recipe and have not been validated at the style-transfer benchmark's rate.
+
 The exact example path, subject, role and SHA-256 hash are recorded in each skill's `references/style-profiles.json`. Examples are included in both skill folders so either folder can be shared independently.
 
 The agent should attach the designated Limona example, not a portrait produced during a previous test. A replacement style example must be explicitly selected by the user. Limona's red hair, green eyes, ears, wings, antennae, jewelry and clothing are not design defaults.

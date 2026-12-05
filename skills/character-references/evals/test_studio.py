@@ -395,3 +395,91 @@ class StudioTests(unittest.TestCase):
      studio.compile_prompt(studio.load(self.w),task,{'preserve_source_scene':True})
     prompt=studio.compile_prompt(studio.load(self.w),task,{'preserve_source_scene':False})['prompt']
     self.assertIn('neutral diffuse light, plain light background',prompt); self.assertNotIn('Scene preservation takes priority',prompt)
+
+ def test_fixed_ruins_transfer_exports_real_source_and_bundled_example(self):
+  original=self.approved('original')
+  style=studio.ROOT/'assets/styles/limona-ruins-at-dusk.png'
+  out=Path(self.t.name)/'fixed-transfer'
+  studio.export(self.w,'style_transfer',{'style_profile':'ruins-at-dusk','preserve_source_scene':True},out,style_reference=style)
+  handoff=studio.read(out/'handoff.json')
+  self.assertEqual([r['role'] for r in handoff['references']],['original','style'])
+  self.assertEqual(handoff['provenance']['prompt_recipe'],'templates/ruins-source-transfer.txt')
+  self.assertEqual(handoff['provenance']['source_scene_reference_id'],original['id'])
+  for ref in handoff['references']:
+   self.assertEqual(hashlib.sha256((out/ref['path']).read_bytes()).hexdigest(),ref['sha256'])
+  self.assertEqual(handoff['prompt'],(studio.ROOT/'templates/ruins-source-transfer.txt').read_text(encoding='utf-8').strip())
+
+ def test_fixed_transfer_preserves_explicit_changes_and_confirmed_identity_facts(self):
+  self.approved('original'); m=studio.load(self.w)
+  m['identities']['1']['features']={'eyes':{'value':'one amber eye','status':'confirmed'},'unseen_detail':{'value':'blue scar','status':'unknown'}}
+  result=studio.compile_prompt(m,'style_transfer',{'style_profile':'ruins-at-dusk','preserve_source_scene':True,'expression':'Preserve the mouth opening and visible teeth'},self.w,style_reference=studio.ROOT/'assets/styles/limona-ruins-at-dusk.png')
+  self.assertEqual(result['provenance']['prompt_recipe'],'templates/ruins-source-transfer.txt')
+  self.assertIn('one amber eye',result['prompt']); self.assertIn('Preserve the mouth opening and visible teeth',result['prompt']); self.assertNotIn('blue scar',result['prompt'])
+
+ def test_different_style_reference_does_not_claim_bundled_transfer_recipe(self):
+  self.approved('original'); other=Path(self.t.name)/'custom-style.png';other.write_bytes(b'custom visual example')
+  result=studio.compile_prompt(studio.load(self.w),'style_transfer',{'style_profile':'ruins-at-dusk','preserve_source_scene':True},self.w,style_reference=other)
+  self.assertNotIn('prompt_recipe',result['provenance']);self.assertNotIn('Image 2 is Limona',result['prompt'])
+
+ def test_fixed_transfer_keeps_inferred_notes_provisional(self):
+  self.approved('original');m=studio.load(self.w)
+  m['identities']['1']['features']={'scar':{'value':'possible hidden cheek scar','status':'inferred'},'eyes':{'value':'amber','status':'confirmed'}}
+  result=studio.compile_prompt(m,'style_transfer',{'style_profile':'ruins-at-dusk','preserve_source_scene':True},self.w,style_reference=studio.ROOT/'assets/styles/limona-ruins-at-dusk.png')
+  self.assertIn('provisional',result['prompt']);self.assertIn('inferred',result['prompt']);self.assertIn('possible hidden cheek scar',result['prompt'])
+  self.assertNotIn('Additional confirmed identity facts:',result['prompt'])
+
+ def test_pose_reference_exports_between_identity_and_style_without_mutating_identity(self):
+  self.approved('original');before=studio.load(self.w);pose=Path(self.t.name)/'pose.png';pose.write_bytes(b'pose fixture')
+  scene=Path(self.t.name)/'pose-scene.json';studio.write(scene,{'description':'Retain the original room','style_profile':'ruins-at-dusk','preserve_source_scene':True,'pose':'Recline diagonally, bend both knees, touch one ankle','camera':'Match the requested low angle'})
+  output=Path(self.t.name)/'pose-handoff'
+  self.command('export',self.w,'scene',scene,output,'--pose-reference',pose,'--style-reference',studio.ROOT/'assets/styles/limona-ruins-at-dusk.png')
+  result=studio.read(output/'handoff.json');self.assertEqual([r['role'] for r in result['references']],['original','pose_guide','style'])
+  self.assertEqual(result['provenance']['pose_reference']['sha256'],hashlib.sha256(pose.read_bytes()).hexdigest())
+  self.assertEqual(studio.load(self.w),before);self.assertNotIn('prompt_recipe',result['provenance'])
+  self.assertIn('Keep the source environment',result['prompt']);self.assertIn('pose guide only',result['prompt']);self.assertIn('Do not copy its identity',result['prompt'])
+  self.assertIn('Match the requested low angle',result['prompt']);self.assertNotIn('Do not reframe, crop or reposition the subject.',result['prompt'])
+  for ref in result['references']:self.assertEqual(hashlib.sha256((output/ref['path']).read_bytes()).hexdigest(),ref['sha256'])
+
+ def test_explicit_pose_or_camera_without_guide_bypasses_source_locked_recipe(self):
+  self.approved('original');style=studio.ROOT/'assets/styles/limona-ruins-at-dusk.png'
+  for change in ({'pose':'Turn over the shoulder'},{'camera':'Low angle from waist height'}):
+   result=studio.compile_prompt(studio.load(self.w),'scene',{'style_profile':'ruins-at-dusk','preserve_source_scene':True,**change},self.w,style_reference=style)
+   self.assertNotIn('prompt_recipe',result['provenance']);self.assertIn(next(iter(change.values())),result['prompt'])
+   self.assertIn('Preserve unspecified composition features',result['prompt'])
+
+ def test_text_only_omits_pose_image_and_does_not_read_unavailable_file(self):
+  result=studio.compile_prompt(studio.load(self.w),'scene',{'pose':'Lean on one elbow'},text_only=True,pose_reference=Path(self.t.name)/'unavailable-pose.png')
+  self.assertEqual(result['references'],[]);self.assertNotIn('pose_reference',result['provenance']);self.assertIn('Lean on one elbow',result['prompt'])
+  self.assertNotIn('pose guide only',result['prompt']);self.assertNotIn('Pose plan:',result['prompt'])
+
+ def test_pose_only_reference_does_not_claim_a_visual_identity_source(self):
+  pose=Path(self.t.name)/'pose.png';pose.write_bytes(b'pose fixture');m=studio.load(self.w);m['identities']['1']['features']={'body':'six-legged bronze robot'}
+  result=studio.compile_prompt(m,'scene',{'description':'Cross a bridge'},pose_reference=pose)
+  self.assertEqual([r['role'] for r in result['references']],['pose_guide']);self.assertIn('no visual identity reference',result['fidelity_note'])
+  self.assertIn('six-legged bronze robot',result['prompt']);self.assertIn('not appearance',result['fidelity_note'])
+  self.assertNotIn('No visual references are attached',result['prompt']);self.assertEqual(result['provenance']['reference_ids'],[])
+
+ def test_pose_guide_cannot_override_neutral_technical_layout(self):
+  pose=Path(self.t.name)/'pose.png';pose.write_bytes(b'pose fixture')
+  with self.assertRaisesRegex(ValueError,'fixed neutral layouts'):studio.compile_prompt(studio.load(self.w),'front',{},pose_reference=pose)
+  out=Path(self.t.name)/'invalid-technical'
+  with self.assertRaisesRegex(ValueError,'fixed neutral layouts'):studio.export(self.w,'body_sheet',{},out,pose_reference=pose)
+  self.assertFalse(out.exists())
+
+ def test_missing_pose_reference_rejects_export_before_creating_handoff(self):
+  self.approved('original');before=studio.load(self.w);out=Path(self.t.name)/'missing-pose-export'
+  with self.assertRaises(FileNotFoundError):studio.export(self.w,'scene',{},out,pose_reference=Path(self.t.name)/'missing.png')
+  self.assertFalse(out.exists());self.assertEqual(studio.load(self.w),before)
+
+ def test_external_pose_guide_does_not_turn_approved_pose_snapshot_into_a_second_guide(self):
+  self.approved('front');snapshot=self.approved('pose');self.approved('face');original=self.approved('original')
+  pose=Path(self.t.name)/'new-pose.png';pose.write_bytes(b'new pose guide')
+  result=studio.compile_prompt(studio.load(self.w),'action',{'preserve_source_scene':True,'pose':'Bend both knees'},self.w,pose_reference=pose)
+  self.assertEqual([r['role'] for r in result['references']].count('pose_guide'),1)
+  self.assertIn(snapshot['id'],[r['id'] for r in result['references']]);self.assertIn('it does not prescribe posture',result['prompt'])
+  self.assertEqual(result['provenance']['source_scene_reference_id'],original['id'])
+
+ def test_source_scene_automatically_keeps_original_with_multiple_approved_views(self):
+  original=self.approved('original');self.approved('face');self.approved('front');self.approved('body_sheet')
+  result=studio.compile_prompt(studio.load(self.w),'scene',{'preserve_source_scene':True},self.w)
+  self.assertIn(original['id'],[r['id'] for r in result['references']]);self.assertEqual(result['provenance']['source_scene_reference_id'],original['id'])

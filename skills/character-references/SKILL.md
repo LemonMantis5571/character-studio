@@ -2,7 +2,7 @@
 name: character-references
 description: Build and maintain recurring-character reference projects with approved face, full-body, turnaround and head views. Supports Ruins at dusk and Lantern noir plus portable prompts.
 ---
-# Character References v7.1.0
+# Character References v7.2.0
 
 ## Purpose and invocation
 In a Claude Code plugin install, invoke `/character-studio:character-references`. Direct skill copies use `/character-references`; Codex uses `$character-references`.
@@ -37,6 +37,18 @@ For a supplied-image style transfer, preserve its background, objects, layout, c
 - If the user likes multiple styles, retain them as separate choices. Blend only when the user asks for a blend. When individual passes are requested, compile and generate each profile separately; do not use one pass as the next pass's identity source.
 - The prompt compiler accepts `style_profile` in the scene JSON, for example `{"style_profile":"ruins-at-dusk","description":"Portrait with a curious expression"}`. Omit it to preserve the existing source style. Profile selection does not revise or approve canonical identity.
 
+
+## Repeatable Ruins at dusk transfers
+Before generating, inspect the original and record a short list of source-visible details that simplification could redesign. Include relevant eye and mouth openings, distinctive accessory construction such as open-outline versus solid jewelry, garment edge placement and original proportions. Use observed facts, not beauty descriptions or inferred unseen anatomy. When a small detail does not reveal its depth, construction or material, describe only its visible shape and color; mark the uncertain property unknown and omit it from the prompt. Do not turn that uncertainty into a review failure. Keep this list in the identity's `features` for the CLI, or append it to the recipe for Python-free use. The list controls design fidelity; it does not add rendering effects.
+
+For a supplied-image Ruins at dusk transfer with one identity image and the matching bundled Limona example, use `templates/ruins-source-transfer.txt` as the prompt. This is the fixed transfer recipe; do not expand it with generic quality tags, extra facets or another art style. Image 1 is the actual source, image 2 is the bundled rendering example. Append only relevant identity notes with their certainty preserved, or explicitly requested changes. Inferred notes remain provisional and must not override visible source evidence. The CLI selects this recipe when `preserve_source_scene` is true, one identity image is attached, and the style example hash matches the profile. Its provenance names the recipe. For other reference combinations, descriptions without image input or a different example, use the normal profile and actual attachment roles; do not claim the fixed recipe was used.
+
+For consistency tests, freeze the recipe and inputs before generating the confirmation batch. Keep failures, blocked generations and reviewer disagreements in the record. See `evals/visual-review-rubric.md`. Ordinary single-image requests still produce one candidate; an explicitly authorized test batch follows the agreed batch size.
+
+## Pose and camera references
+When the user asks for a new pose or supplies pose examples, read `references/posing.md`. Keep identity, pose and rendering roles separate. Attach identity images first, one selected pose guide next, and the rendering example last. The pose guide supplies posture and limb relationships, not its character, proportions, costume, props or style. Its camera and framing transfer only when the user requests that composition. Multiple examples are alternatives unless the user explicitly asks to combine them.
+
+Use `--pose-reference IMAGE` with `compile` or `export` for an optional pose guide. It is exported with its own role and hash, never approved as canonical identity. Explicit new poses or camera/framing changes use the general scene prompt rather than the source-locked transfer recipe. A source background can stay preserved while posture changes. Technical neutral reference views retain their fixed layouts. Pose-generation quality is reviewed separately from the first-generation style-transfer benchmark; do not apply that benchmark's rate to new poses.
 
 ## Candidate and identity rules
 1. Generate at most one candidate image per user turn unless explicitly authorized otherwise. No automatic retries in the same turn.
